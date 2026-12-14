@@ -2,26 +2,43 @@
     <div>
         <nav class="bg-gray-800">
             <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
-                <div class="relative flex h-16 items-center justify-between">
-                <div class="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
-                    <div class="flex flex-shrink-0 items-center">
-                        <Link :href="route('home')">
-                            <img class="h-8 w-auto" src="/images/spotify.png">
-                        </Link>
+                <div class="flex min-h-16 flex-wrap items-center justify-between gap-2 py-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex flex-shrink-0 items-center">
+                            <Link :href="route('home')">
+                                <img class="h-8 w-auto" src="/images/spotify.png">
+                            </Link>
+                        </div>
+                        <div class="sm:ml-6">
+                            <div class="flex flex-wrap">
+                                <Link
+                                    :href="route('tracks.index')"
+                                    class="rounded-md px-3 py-2 text-sm font-medium"
+                                    :class="[route().current('tracks.*') || route().current('music.index') ? 'text-white' : 'text-gray-500']"
+                                >Mes musiques</Link>
+                                <Link
+                                    v-if="$page.props.auth.user"
+                                    :href="route('playlists.index')"
+                                    class="rounded-md px-3 py-2 text-sm font-medium"
+                                    :class="[route().current('playlists.*') ? 'text-white' : 'text-gray-500']"
+                                >Mes playlists</Link>
+                                <Link
+                                    v-if="$page.props.auth.user"
+                                    :href="route('api-keys.index')"
+                                    class="rounded-md px-3 py-2 text-sm font-medium text-gray-500"
+                                >Mes clés API</Link>
+                            </div>
+                        </div>
                     </div>
-                    <div class="hidden sm:ml-6 sm:block">
-                    <div class="flex space-x-4">
-                        <Link
-                            :href="route('tracks.index')"
-                            class="rounded-md px-3 py-2 text-sm font-medium"
-                            :class="[route().current().includes('tracks.') ? 'text-white' : 'text-gray-500']"
-                        >Mes musiques</Link>
+                    <Link
+                        v-if="!$page.props.auth.user"
+                        :href="route('login')"
+                        class="text-sm text-gray-300"
+                    >Connexion</Link>
+                    <div v-else class="flex items-center gap-4 text-sm text-gray-300">
+                        <Link :href="route('dashboard')">{{ $page.props.auth.user.name }}</Link>
+                        <Link :href="route('logout')" method="post" as="button">Déconnexion</Link>
                     </div>
-                    </div>
-                </div>
-                <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-                    Connexion
-                </div>
                 </div>
             </div>
         </nav>
@@ -47,6 +64,6 @@ export default {
     name: 'MusicLayout',
     components: {
         Link,
-    }
-}
+    },
+};
 </script>

@@ -24,5 +24,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Track::factory(50)->create();
+
+        $this->call(ArtistTracksSeeder::class);
     }
 }

@@ -7,6 +7,58 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Music app
+
+The music page is available at `/` and `/tracks`. Admins can add, edit, publish, and
+remove tracks; signed-in users can manage playlists at `/playlists`. Track audio
+and cover uploads use Laravel's `public` disk, so create the storage link during
+setup:
+
+```bash
+php artisan migrate
+php artisan storage:link
+php artisan db:seed
+npm run dev
+```
+
+Public uploads use the current site's `/storage` URL by default. Set
+`FILESYSTEM_PUBLIC_URL` if the public disk is served from a different URL.
+
+To grant admin access, use Tinker with the email address of an existing account:
+
+```bash
+php artisan tinker
+```
+
+```php
+$user = \App\Models\User::where('email', 'you@example.com')->firstOrFail();
+$user->forceFill(['is_admin' => true])->save();
+```
+
+Uploaded audio is limited to 50 MB and cover images to 5 MB. If PHP's
+`upload_max_filesize` or `post_max_size` is lower, increase those values in the
+active `php.ini`.
+
+The artist example tracks can be added without rerunning the full seeder:
+
+```bash
+php artisan db:seed --class=ArtistTracksSeeder
+```
+
+These entries have no audio files; an admin can add audio they have permission
+to use by editing a track.
+
+Tracks without an uploaded image display a local placeholder.
+
+Artist photo credits (the app uses these Wikimedia versions unchanged):
+
+- [Drake in 2011](https://commons.wikimedia.org/wiki/File:Drake_in_2011.jpg),
+  by thecomeupshow, cropped from the original, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+- [Skepta photo](https://commons.wikimedia.org/wiki/File:Skepta_photo.PNG),
+  by Jm131131, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- [Giveon in 2025](https://commons.wikimedia.org/wiki/File:Giveon_in_2025.jpg),
+  by WBLS, cropped from the original, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
